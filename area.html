@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karachi Properties - Real Estate Classified Khi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html"><div class="logo">Real Estate Classified Khi</div></a>
+    </header>
+
+    <div class="area-header">
+        <h1 id="dynamic-area-title">Karachi Properties</h1>
+        <input type="text" id="search-input" class="search-box" placeholder="Search properties (e.g. 120 yards, Rent, Corner)...">
+    </div>
+
+    <div id="category-tabs" class="cat-tabs"></div>
+    <div id="sponsored-section" class="sponsored-section">
+        <div id="sponsored-list" class="sponsored-grid"></div>
+    </div>
+    <div id="property-list" class="container cards-grid"></div>
+    <div class="load-more-wrap">
+        <button id="load-more-btn" class="load-more-btn" style="display:none;">Load More Properties</button>
+    </div>
+
+    <script>
+      const _urlArea = new URLSearchParams(window.location.search).get("area") || "Karachi";
+      const PAGE_AREA = _urlArea;
+      document.title = _urlArea + " - Real Estate Classified Khi";
+      document.getElementById("dynamic-area-title").textContent = _urlArea + " Properties";
+      document.getElementById("search-input").placeholder = "Search " + _urlArea + " (e.g. 120 yards, Rent, Corner)...";
+    </script>
+    <script src="realestate-app.js"></script>
+    <script src="data.js"></script>
+    <script src="sponsored.js"></script>
+    <script src="listings.js"></script>
+</body>
+</html>
